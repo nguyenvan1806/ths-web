@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ① ĐỔI TIÊU ĐỀ TAB TRÌNH DUYỆT Ở ĐÂY -->
+  <title>Tên hệ thống — Đăng nhập</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ════════════════════════════════════════════════════════
+       ② MÀU SẮC CHỦ ĐỀ — CHỈ CẦN SỬA PHẦN NÀY LÀ ĐỔI TOÀN BỘ
+       Xanh dương  : #1565C0 / #1976D2 / #2196F3   (đang dùng)
+       Xanh trời   : #0277BD / #0288D1 / #039BE5   (thay vào 3 dòng dưới)
+       ════════════════════════════════════════════════════════ */
+    :root {
+      --color-primary-dark:   #1565C0;
+      --color-primary:        #1976D2;
+      --color-primary-light:  #2196F3;
+      --color-primary-bg:     #E3F2FD;
+      --color-primary-border: #90CAF9;
+      --color-primary-text:   #0D47A1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #EFF6FF;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .page {
+      display: flex;
+      width: 100%;
+      max-width: 960px;
+      min-height: 580px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(21, 101, 192, 0.18);
+    }
+
+    .left-panel {
+      width: 52%;
+      background: linear-gradient(145deg,
+        var(--color-primary-dark)  0%,
+        var(--color-primary)       45%,
+        var(--color-primary-light) 100%
+      );
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      top: -100px; right: -90px;
+      pointer-events: none;
+    }
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: 30px; left: -70px;
+      pointer-events: none;
+    }
+
+    /* ③ KHU VỰC LOGO + TÊN HỆ THỐNG */
+    .header-zone {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    /* ③-A LOGO: thay thẻ <i> bằng <img src="logo.png"> hoặc SVG inline */
+    .logo-slot {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-slot i { font-size: 26px; color: #fff; }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ③-B TÊN: sửa nội dung .brand-name và .brand-sub trong HTML */
+    .brand-name { font-size: 18px; font-weight: 600; color: #fff; letter-spacing: 0.2px; }
+    .brand-sub  { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+
+    .hero-text { position: relative; z-index: 2; }
+    .hero-text h1 { font-size: 26px; font-weight: 600; color: #fff; line-height: 1.4; }
+    .hero-text p  { font-size: 14px; color: rgba(255,255,255,0.72); margin-top: 12px; line-height: 1.7; }
+
+    .stats-strip { display: flex; gap: 10px; position: relative; z-index: 2; }
+    .stat-card {
+      flex: 1;
+      background: rgba(255,255,255,0.12);
+      border: 0.5px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-card .num { font-size: 20px; font-weight: 600; color: #fff; }
+    .stat-card .lbl { font-size: 11px; color: rgba(255,255,255,0.62); margin-top: 3px; }
+
+    .right-panel {
+      width: 48%;
+      background: #fff;
+      padding: 3rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .login-header { margin-bottom: 2rem; }
+    .login-header .welcome {
+      font-size: 12px; font-weight: 600;
+      color: var(--color-primary);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .login-header h2 { font-size: 22px; font-weight: 600; color: #1a202c; }
+    .login-header p  { font-size: 13px; color: #718096; margin-top: 6px; }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block; font-size: 11px; font-weight: 600;
+      color: #718096; margin-bottom: 7px; letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap i.icon-left {
+      position: absolute; left: 12px; top: 50%;
+      transform: translateY(-50%); font-size: 17px; color: #a0aec0; pointer-events: none;
+    }
+    .input-wrap i.icon-right {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%); font-size: 17px; color: #a0aec0; cursor: pointer;
+    }
+    .input-wrap input {
+      width: 100%; padding: 10px 12px 10px 40px;
+      border: 1.5px solid #e2e8f0; border-radius: 9px;
+      font-size: 14px; color: #1a202c; background: #f8fafd;
+      outline: none; font-family: inherit;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    /* input không có icon trái (đăng ký / quên mật khẩu) */
+    .input-wrap input.no-icon { padding-left: 12px; }
+    .input-wrap input:focus {
+      border-color: var(--color-primary); background: #fff;
+      box-shadow: 0 0 0 3px rgba(25,118,210,0.12);
+    }
+    .input-wrap input::placeholder { color: #c5cfe0; }
+
+    .row-options {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: -4px 0 1.25rem;
+    }
+    .remember { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #718096; cursor: pointer; }
+    .remember input[type=checkbox] { accent-color: var(--color-primary); }
+    .forgot a, .forgot button { font-size: 13px; color: var(--color-primary); text-decoration: none; font-weight: 500; }
+    .forgot a:hover, .forgot button:hover { text-decoration: underline; }
+
+    .btn-login {
+      width: 100%; padding: 11px;
+      background: var(--color-primary); color: #fff;
+      border: none; border-radius: 9px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; letter-spacing: 0.3px;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .btn-login:hover  { background: var(--color-primary-dark); }
+    .btn-login:active { transform: scale(0.99); }
+
+    .divider { display: flex; align-items: center; gap: 10px; margin: 1.35rem 0; }
+    .divider span { font-size: 11px; color: #c5cfe0; font-weight: 500; white-space: nowrap; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #edf2f7; }
+
+    .btn-sso {
+      width: 100%; padding: 10px;
+      background: var(--color-primary-bg); color: var(--color-primary-text);
+      border: 1.5px solid var(--color-primary-border); border-radius: 9px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; transition: background 0.15s;
+    }
+    .btn-sso:hover { background: #BBDEFB; }
+
+    .footer-note { margin-top: 1.75rem; font-size: 11px; color: #a0aec0; text-align: center; line-height: 1.6; }
+    .footer-note a { color: var(--color-primary); text-decoration: none; }
+
+    .link-btn-plain {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px;
+      background: #f0f7ff; color: #0D47A1;
+      border: 1.5px solid #90CAF9; border-radius: 9px;
+      font-size: 13px; font-weight: 600;
+      text-decoration: none; font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .link-btn-plain:hover { background: #BBDEFB; }
+
+    .link-btn-text {
+      background: none; border: none; padding: 0;
+      font-size: 13px; color: var(--color-primary);
+      cursor: pointer; text-decoration: none;
+      margin-top: 15px; display: block; text-align: center;
+      width: 100%; font-weight: 600; font-family: inherit;
+    }
+    .link-btn-text:hover { text-decoration: underline; color: var(--color-primary-dark); }
+
+    .hidden { display: none !important; }
+
+    /* Thông báo trạng thái (thành công / lỗi) cho Firebase Auth */
+    .auth-message {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .auth-message.show { display: block; }
+    .auth-message.success {
+      background: #E6F4EA; color: #1E7E34; border: 1px solid #B7E1C1;
+    }
+    .auth-message.error {
+      background: #FDECEA; color: #C0392B; border: 1px solid #F5C6C0;
+    }
+    .auth-message.info {
+      background: var(--color-primary-bg); color: var(--color-primary-text); border: 1px solid var(--color-primary-border);
+    }
+
+    .btn-login[disabled], .btn-sso[disabled] {
+      opacity: 0.65; cursor: not-allowed;
+    }
+
+    @media (max-width: 680px) {
+      .page { flex-direction: column; max-width: 420px; }
+      .left-panel, .right-panel { width: 100%; }
+      .left-panel { padding: 1.75rem 1.5rem; }
+      .hero-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="left-panel">
+
+    <div class="header-zone">
+      <div class="logo-slot">
+        <!-- CHÈN LOGO VÀO ĐÂY ↓ -->
+        <img src="https://tse2.mm.bing.net/th/id/OIP.T-_w-L5tEkKdDFYODdojCgHaJg?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo" />
+        <!-- CHÈN LOGO VÀO ĐÂY ↑ -->
+      </div>
+      <div>
+        <!-- ĐỔI TÊN HỆ THỐNG ↓ -->
+        <div class="brand-name">HỆ THỐNG ĐO ĐỘ ẨM</div>
+        <!-- ĐỔI TÊN HỆ THỐNG ↑ -->
+        <!-- ĐỔI TAGLINE / TÊN CÔNG TY ↓ -->
+        <div class="brand-sub">Đại học công nghệ kỹ thuật TP HCM</div>
+        <!-- ĐỔI TAGLINE / TÊN CÔNG TY ↑ -->
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <h1>Đo nhiệt độ độ ẩm —<br>theo thời gian thực</h1>
+      <p>Hệ thống theo dõi, phân tích và quan sát giúp hoạt động nghiên cứu hiệu quả hơn.</p>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-card"><div class="num">98%</div><div class="lbl">Uptime</div></div>
+      <div class="stat-card"><div class="num">2.4k</div><div class="lbl">Người dùng</div></div>
+      <div class="stat-card"><div class="num">ISO 27001</div><div class="lbl">Bảo mật</div></div>
+    </div>
+
+  </div>
+
+  <div class="right-panel">
+
+    <!-- ════════════════ FORM ĐĂNG NHẬP ════════════════ -->
+    <div id="login-box">
+
+      <div class="login-header">
+        <div class="welcome">Chào mừng trở lại</div>
+        <h2>Đăng nhập vào hệ thống</h2>
+        <p>Vui lòng nhập thông tin tài khoản của bạn</p>
+      </div>
+
+      <div id="login-message" class="auth-message"></div>
+
+      <form onsubmit="return false;">
+        <div class="form-group">
+          <label for="login-user">Tài khoản / Email</label>
+          <div class="input-wrap">
+            <i class="ti ti-user icon-left"></i>
+            <input id="login-user" type="text" placeholder="username@gmail.com" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-pass">Mật khẩu</label>
+          <div class="input-wrap">
+            <i class="ti ti-lock icon-left"></i>
+            <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+            <i class="ti ti-eye icon-right" id="toggleLoginPwd"></i>
+          </div>
+        </div>
+
+        <div class="row-options">
+          <label class="remember"><input type="checkbox" id="login-remember" checked /> Ghi nhớ đăng nhập</label>
+          <div class="forgot"><button type="button" id="btn-goto-forgot">Quên mật khẩu?</button></div>
+        </div>
+
+        <button type="submit" class="btn-login" id="btn-login">
+          <i class="ti ti-login"></i> Đăng nhập
+        </button>
+      </form>
+
+      <div class="divider"><span>HOẶC</span></div>
+
+      <div class="divider"><span>CHƯA CÓ TÀI KHOẢN?</span></div>
+
+      <button type="button" class="link-btn-plain" id="btn-goto-register">
+        <i class="ti ti-user-plus"></i>
+        Tạo tài khoản mới
+      </button>
+
+      <div class="footer-note">
+        Bằng cách đăng nhập, bạn đồng ý với
+        <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a>
+      </div>
+
+    </div>
+
+    <!-- ════════════════ FORM ĐĂNG KÝ ════════════════ -->
+    <div id="register-box" class="hidden">
+
+      <div class="login-header">
+        <div class="welcome">Bắt đầu ngay</div>
+        <h2>Tạo tài khoản mới</h2>
+        <p>Điền thông tin để đăng ký tài khoản</p>
+      </div>
+
+      <div id="register-message" class="auth-message"></div>
+
+      <form onsubmit="return false;">
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <div class="input-wrap">
+            <i class="ti ti-mail icon-left"></i>
+            <input id="reg-email" type="email" placeholder="example@gmail.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-pass">Mật khẩu</label>
+          <div class="input-wrap">
+            <i class="ti ti-lock icon-left"></i>
+            <input id="reg-pass" type="password" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" />
+            <i class="ti ti-eye icon-right" id="toggleRegPwd"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="btn-register">
+          <i class="ti ti-user-check"></i> Xác Nhận Đăng Ký
+        </button>
+      </form>
+
+      <div class="divider"><span>HOẶC</span></div>
+
+      <button type="button" class="btn-sso" id="btn-auto-reg">
+        <i class="ti ti-wand"></i> Tự Động Tạo Tài Khoản
+      </button>
+
+      <button type="button" class="link-btn-text" id="btn-goto-login">
+        <i class="ti ti-arrow-left"></i> Quay lại Đăng nhập
+      </button>
+
+    </div>
+
+    <!-- ════════════════ FORM QUÊN MẬT KHẨU ════════════════ -->
+    <div id="forgot-box" class="hidden">
+
+      <div class="login-header">
+        <div class="welcome">Khôi phục tài khoản</div>
+        <h2>Quên mật khẩu</h2>
+        <p>Chúng tôi sẽ gửi email đặt lại mật khẩu cho bạn</p>
+      </div>
+
+      <div id="forgot-message" class="auth-message"></div>
+
+      <div id="step-request-otp">
+        <form onsubmit="return false;">
+          <div class="form-group">
+            <label for="forgot-email">Nhập Email đã đăng ký</label>
+            <div class="input-wrap">
+              <i class="ti ti-mail icon-left"></i>
+              <input id="forgot-email" type="email" placeholder="example@gmail.com" autocomplete="email" />
+            </div>
+          </div>
+          <button type="submit" class="btn-login" id="btn-send-code">
+            <i class="ti ti-send"></i> Gửi email đặt lại mật khẩu
+          </button>
+        </form>
+      </div>
+
+      <!-- Giữ nguyên các id input-otp / new-password / btn-verify-otp theo yêu cầu,
+           tuy nhiên quy trình đặt lại mật khẩu chính thức được thực hiện qua link
+           Firebase gửi trong email (sendPasswordResetEmail). Khối này được ẩn mặc định
+           vì không còn dùng OTP tự tạo. -->
+      <div id="step-verify-otp" class="hidden" style="margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 15px;">
+        <div class="form-group">
+          <label for="input-otp" style="color: var(--color-primary);">Mã OTP (không sử dụng — đã thay bằng email Firebase)</label>
+          <div class="input-wrap">
+            <input id="input-otp" type="text" class="no-icon" placeholder="Không sử dụng" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-password">Nhập Mật khẩu MỚI</label>
+          <div class="input-wrap">
+            <input id="new-password" type="password" class="no-icon" placeholder="Mật khẩu mới" />
+          </div>
+        </div>
+        <button type="button" class="btn-sso" id="btn-verify-otp" style="width:100%;">
+          Xác Nhận Đổi Mật Khẩu
+        </button>
+      </div>
+
+      <button type="button" class="link-btn-text" id="btn-back-login">
+        <i class="ti ti-arrow-left"></i> Quay lại Đăng nhập
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TOÀN BỘ LOGIC FIREBASE AUTH NẰM TRONG app.js (ES Module)
+     ════════════════════════════════════════════════════════ -->
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
